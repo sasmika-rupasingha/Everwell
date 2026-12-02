@@ -1,0 +1,30 @@
+# Local development: database + API. Run the frontend with `npm run dev` (it proxies /api to the API).
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: everwell
+      POSTGRES_PASSWORD: everwell
+      POSTGRES_DB: everwell
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - everwell-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U everwell"]
+      interval: 3s
+      retries: 20
+
+  api:
+    build: ./backend
+    env_file: .env
+    environment:
+      EVERWELL_DATABASE_URL: postgresql+psycopg://everwell:everwell@db:5432/everwell
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  everwell-db:

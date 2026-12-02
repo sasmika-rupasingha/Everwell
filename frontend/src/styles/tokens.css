@@ -1,0 +1,40 @@
+/* Everwell theme: colours, fonts, spacing, radii. Swap this file to re-theme the UI kit. */
+
+:root {
+  --paper: #f7f5ef;
+  --paper-2: #efede5;
+  --accent: #526b52;
+  --accent-deep: #3f5540;
+  --accent-wash: #dde7d8;
+  --ink: #303c35;
+  --ink-muted: #828a80;
+  --ink-soft: #5e665d;
+  --warm: #d8a18b;
+  --warm-ink: #9a5238;
+  --warm-wash: #f6e7df;
+  --white: #fff;
+  --line: #e7e5dc;
+  --line-strong: #d3d0c4;
+  --serif: "DM Serif Display", "Iowan Old Style", Georgia, serif;
+  --sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --fs-root: 16px;
+  --s1: .25rem;
+  --s2: .5rem;
+  --s3: .75rem;
+  --s4: 1rem;
+  --s5: 1.5rem;
+  --s6: 2rem;
+  --s7: 3rem;
+  --s8: 4.5rem;
+  --r-sm: 8px;
+  --r: 14px;
+  --r-lg: 22px;
+  --shadow: 0 1px 0 #303c350a, 0 18px 40px -24px #303c354d;
+  --shadow-lift: 0 24px 60px -28px #303c3573;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --sidebar: 236px;
+}
+
+html[data-text=large] {
+  --fs-root: 18.5px;
+}
